@@ -13,6 +13,7 @@ const plans = [
     description: "Para começar totalmente de graça.",
     features: [
       "Página profissional com seu link",
+      "Personalização de cores e fotos limitados",
       "Botão de WhatsApp",
       "Até 5 links e redes sociais",
       "Modelos prontos para advocacia",
@@ -31,7 +32,7 @@ const plans = [
     features: [
       "Tudo do Gratuito",
       "Links ilimitados",
-      "Personalização de cores, fotos e fontes",
+      "Personalização de cores, fotos, vídeos e fontes",
       "Sem a marca AdvoLink na sua página",
       "Métricas de visualizações e cliques",
       "Suporte por chat e e-mail",
@@ -48,11 +49,10 @@ const plans = [
     description: "Para escritórios e advogados que querem ir além.",
     features: [
       "Tudo do Essencial",
-      "Domínio próprio (seunome.adv.br)",
       "Agendamento integrado",
       "Integração com CRM e ferramentas externas",
       "Criação de páginas com IA",
-      "Relatórios completos de desempenho",
+      "Relatórios completos de desempenho e sugestão para anúncios",
       "Suporte prioritário",
     ],
     cta: "Assinar Profissional",
