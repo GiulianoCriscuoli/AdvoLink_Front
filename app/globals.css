@@ -64,6 +64,7 @@
   --line: #c7d2fe;
   --brand-deep: #1e2470;
   --shape-outline: #22d3ee;
+  --section-alt: #ffffff;   /* fundo do bloco "Como funciona" */
   --text: #EEE;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -110,6 +111,7 @@ html.dark {
   --accent-2-soft: #e3c98a;   /* dourado claro para hover de texto */
   --brand-deep: #083344;
   --shape-outline: var(--accent-2);
+  --section-alt: #1d2f3e;
   color-scheme: dark;
 }
 

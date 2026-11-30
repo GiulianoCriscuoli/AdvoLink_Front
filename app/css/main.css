@@ -262,3 +262,8 @@ html.dark .menu-options a:hover {
 html.dark footer {
     border-top: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
 }
+
+/* Bloco "Como funciona": fundo vem da variável --section-alt (branco no claro) */
+section#como-funciona {
+    background-color: var(--section-alt);
+}
