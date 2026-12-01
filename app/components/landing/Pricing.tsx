@@ -66,7 +66,7 @@ export default function Pricing() {
     <section
       id="planos"
       aria-labelledby="planos-title"
-      className="section-spacing lg:pb-22"
+      className="section-spacing pb-8 md:pb-10 lg:pb-16"
     >
       <div className="max-w-6xl container mx-auto flex md:px-8 flex-col items-center justify-center">
         <Reveal className="max-w-2xl px-4 text-center">

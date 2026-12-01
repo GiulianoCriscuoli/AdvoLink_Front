@@ -176,6 +176,49 @@ section#como-funciona h3 {
     color: var(--heading);
 }
 
+/* ---------- Regras da OAB ---------- */
+/* Claro: cartão branco com borda lilás e sombra leve · Escuro: superfície navy com borda dourada */
+.oab-rule {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px -12px rgb(30 36 112 / 0.18);
+}
+
+html.dark .oab-rule {
+    background-color: var(--section-alt);
+    box-shadow: none;
+}
+
+.oab-rule {
+    transition: transform 300ms ease;
+}
+
+/* mesmo cuidado dos planos: sem zoom enquanto a página rola */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html:not(.lenis-scrolling) .oab-rule:hover {
+        transform: scale(1.03);
+    }
+}
+
+.oab-rule-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.oab-rules-link {
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.oab-rules-link:hover {
+    opacity: 0.8;
+}
+
 /* ---------- Planos ---------- */
 .plan-cards .plan-free {
     background-color: var(--background-primary);
@@ -318,6 +361,12 @@ html.dark .legal-content a {
 
     main {
         padding: 0 1rem;
+    }
+
+    /* o fundo do "Como funciona" compensa o padding do main e vai de ponta a ponta */
+    section#como-funciona {
+        margin-inline: -1rem;
+        padding-inline: 1rem;
     }
 }
 
