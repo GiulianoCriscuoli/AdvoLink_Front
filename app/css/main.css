@@ -149,13 +149,12 @@ html {
     animation-delay: -2.5s;
 }
 
-/* Balão do WhatsApp é um link: contorno verde ao passar o mouse ou focar pelo teclado */
-a.hero-chip {
+/* Balão do WhatsApp: contorno verde ao passar o mouse (por enquanto sem link) */
+.hero-chip-hover {
     transition: box-shadow 0.2s ease;
 }
 
-a.hero-chip:hover,
-a.hero-chip:focus-visible {
+.hero-chip-hover:hover {
     outline: none;
     box-shadow: 0 0 0 2px #34d399, 0 12px 30px -8px rgb(30 36 112 / 0.35);
 }

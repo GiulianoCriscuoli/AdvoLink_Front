@@ -7,7 +7,6 @@ import { CalendarDays } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { whatsappLink } from "@/lib/whatsapp";
 
 const titles = [
     {
@@ -85,19 +84,15 @@ export default function Hero() {
                                 preload/>
                         </div>
 
-                        <a
-                            href={whatsappLink()}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hero-chip absolute -left-6 top-10 sm:-left-10"
-                        >
+                        {/* sem destino por enquanto: só o visual e o hover */}
+                        <div className="hero-chip hero-chip-hover absolute -left-6 top-10 cursor-pointer sm:-left-10">
                             <span className="flex size-9 items-center justify-center rounded-full bg-emerald-500 text-white">
                                 <WhatsAppIcon className="size-5" />
                             </span>
                             <span>
                                 <strong className="block text-sm text-slate-900">Fale no WhatsApp</strong>
                             </span>
-                        </a>
+                        </div>
                         <div aria-hidden className="hero-chip hero-chip-delay absolute -right-4 bottom-8 sm:-right-6">
                             <span className="flex size-9 items-center justify-center rounded-full bg-(--cta-primary) text-white">
                                 <CalendarDays className="size-5" />
