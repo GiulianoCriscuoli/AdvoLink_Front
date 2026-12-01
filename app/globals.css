@@ -52,19 +52,48 @@
 }
 
 :root {
-  --background-primary: #1699ad;
-  --cta-primary: #3e47aa;
-  --cta-primary-hover: #07010f;
+  /* ---------- Paleta fixa ----------
+     Cores que NÃO mudam com o tema. As variáveis de tema logo abaixo (e em html.dark)
+     apontam para estas quando o valor é o mesmo. */
+  --white: #ffffff;
+  --brand-indigo: #3e47aa;        /* azul da marca */
+  --brand-indigo-hover: #2f3785;  /* hover da barra de rolagem no claro */
+  --brand-indigo-soft: #5560d1;   /* início do degradê do plano Essencial */
+  --brand-indigo-dark: #1e2470;   /* azul profundo (sombras, degradês) */
+  --brand-ink: #07010f;           /* quase preto (moldura do celular, plano Pro) */
+  --brand-teal: #0e7490;          /* verde-azulado */
+  --brand-turquoise: #1699ad;     /* botão "Comece grátis" */
+  --brand-cyan: #22d3ee;
+  --brand-cyan-soft: #67e8f9;
+  --brand-cyan-500: #06b6d4;
+  --brand-cyan-600: #0891b2;
+  --brand-gold: #c8a75d;          /* secundária do tema escuro */
+  --brand-gold-soft: #e3c98a;
+  --whatsapp-green: #34d399;      /* contorno do balão do WhatsApp */
+  --dark-plan-free: #1e293b;      /* plano Grátis no escuro */
+  --dark-plan-free-border: #334155;
+  --dark-plan-pro: #172554;       /* plano Pro no escuro */
+  --auth-bg-edge: #141414;        /* degradê do formulário de login */
+  --auth-bg-mid: #1e2330;
+  --auth-input-bg: #1f2937;
+  --auth-muted: #9ca3af;
+  --loader-bg: #262626;
+  --loader-track: #3c3c3c;
+  --loader-accent: #00eaff;
+
+  --background-primary: var(--brand-turquoise);
+  --cta-primary: var(--brand-indigo);
+  --cta-primary-hover: var(--brand-ink);
   /* tema claro/escuro da landing (o escuro segue o sistema, ver @media abaixo) */
   --page-bg: #f0f8ff;
-  --surface: #ffffff;
+  --surface: var(--white);
   --heading: var(--cta-primary);
   --title-text: var(--cta-primary);
   --body-text: #334155;
   --line: #c7d2fe;
-  --brand-deep: #1e2470;
-  --shape-outline: #22d3ee;
-  --section-alt: #ffffff;   /* fundo do bloco "Como funciona" */
+  --brand-deep: var(--brand-indigo-dark);
+  --shape-outline: var(--brand-cyan);
+  --section-alt: var(--white);   /* fundo do bloco "Como funciona" */
   --text: #EEE;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -100,15 +129,15 @@
 
 /* tema escuro: só ativa quando o botão coloca a classe .dark no <html> */
 html.dark {
-  --cta-primary: #0e7490;
+  --cta-primary: var(--brand-teal);
   --page-bg: #0a1622;
   --surface: #12212f;
-  --heading: #22d3ee;
+  --heading: var(--brand-cyan);
   --title-text: #f1f5f9;
   --body-text: #cbd5e1;
-  --line: #c8a75d66;          /* dourado translúcido: linha dos passos */
-  --accent-2: #c8a75d;        /* secundária: dourado (navy + ciano + dourado) */
-  --accent-2-soft: #e3c98a;   /* dourado claro para hover de texto */
+  --line: color-mix(in srgb, var(--brand-gold) 40%, transparent); /* dourado translúcido: linha dos passos */
+  --accent-2: var(--brand-gold);        /* secundária: dourado (navy + ciano + dourado) */
+  --accent-2-soft: var(--brand-gold-soft);   /* dourado claro para hover de texto */
   --brand-deep: #083344;
   --shape-outline: var(--accent-2);
   --section-alt: #1d2f3e;

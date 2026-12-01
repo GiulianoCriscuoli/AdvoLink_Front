@@ -12,7 +12,7 @@
 }
 
 html.dark .logo {
-    color: #fff;
+    color: var(--white);
 }
 
 #menu-mobile .hero-cta a,
@@ -41,7 +41,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: #2f3785;
+    background-color: var(--brand-indigo-hover);
 }
 
 .hero-cta a {
@@ -140,8 +140,8 @@ html {
     gap: 0.75rem;
     padding: 0.625rem 1rem 0.625rem 0.625rem;
     border-radius: 1rem;
-    background: #fff;
-    box-shadow: 0 12px 30px -8px rgb(30 36 112 / 0.35);
+    background: var(--white);
+    box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--brand-indigo-dark) 35%, transparent);
     animation: hero-float 5s ease-in-out infinite;
 }
 
@@ -156,7 +156,7 @@ html {
 
 .hero-chip-hover:hover {
     outline: none;
-    box-shadow: 0 0 0 2px #34d399, 0 12px 30px -8px rgb(30 36 112 / 0.35);
+    box-shadow: 0 0 0 2px var(--whatsapp-green), 0 12px 30px -8px color-mix(in srgb, var(--brand-indigo-dark) 35%, transparent);
 }
 
 @keyframes hero-float {
@@ -183,7 +183,7 @@ section#como-funciona h3 {
     border-radius: 1rem;
     background-color: var(--surface);
     border: 1px solid var(--line);
-    box-shadow: 0 10px 30px -12px rgb(30 36 112 / 0.18);
+    box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--brand-indigo-dark) 18%, transparent);
 }
 
 html.dark .oab-rule {
@@ -227,12 +227,12 @@ html.dark .oab-rule {
 .plan-cards .plan-essential {
     background-color: var(--cta-primary);
     background-image:
-        radial-gradient(circle at 85% 0%, #22d3ee55, transparent 55%),
-        linear-gradient(160deg, var(--plan-essential-from, #5560d1), var(--cta-primary) 60%);
+        radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--brand-cyan) 33.33%, transparent), transparent 55%),
+        linear-gradient(160deg, var(--plan-essential-from, var(--brand-indigo-soft)), var(--cta-primary) 60%);
 }
 
 .plan-cards .plan-pro {
-    background-image: linear-gradient(135deg, #0e7490, var(--cta-primary-hover));
+    background-image: linear-gradient(135deg, var(--brand-teal), var(--cta-primary-hover));
 }
 
 .plan-cards .plan-card {
@@ -258,7 +258,7 @@ footer {
 }
 
 .footer-logo {
-    color: #fff;
+    color: var(--white);
     font-size: 1.75rem;
     text-decoration: none;
 }
@@ -270,7 +270,7 @@ footer {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #67e8f9; /* ciano claro sobre o azul do rodapé */
+    color: var(--brand-cyan-soft); /* ciano claro sobre o azul do rodapé */
 }
 
 html.dark .footer-heading {
@@ -278,14 +278,14 @@ html.dark .footer-heading {
 }
 
 .footer-link {
-    color: rgb(255 255 255 / 0.9);
+    color: color-mix(in srgb, var(--white) 90%, transparent);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .footer-link:hover,
 .footer-link:focus-visible {
-    color: #67e8f9;
+    color: var(--brand-cyan-soft);
 }
 
 /* ---------- Páginas institucionais (privacidade, OAB...) ---------- */
@@ -350,7 +350,7 @@ html.dark .footer-heading {
 }
 
 html.dark .legal-content a {
-    color: #22d3ee;
+    color: var(--brand-cyan);
 }
 
 /* ---------- Celular ---------- */
@@ -379,23 +379,23 @@ html.dark .hero .hero-title {
 /* Planos no escuro: cores chapadas e uma identidade por plano
    Grátis = neutro (ardósia) · Essencial = verde-azulado da marca · Pro = navy com detalhe dourado */
 html.dark .plan-cards .plan-free {
-    background: #1e293b;
-    border: 1px solid #334155;
+    background: var(--dark-plan-free);
+    border: 1px solid var(--dark-plan-free-border);
 }
 
 html.dark .plan-cards .plan-essential {
-    background: #0e7490;
+    background: var(--brand-teal);
     background-image: none;
 }
 
 html.dark .plan-cards .plan-pro {
-    background: #172554;
+    background: var(--dark-plan-pro);
     background-image: none;
     border: 1px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-    background-color: #1699ad;
+    background-color: var(--brand-turquoise);
 }
 
 /* Secundária dourada: usada com moderação, só em detalhes */
@@ -414,5 +414,5 @@ section#como-funciona {
 
 /* No escuro, os parágrafos dos passos ficam brancos (só neste bloco) */
 html.dark section#como-funciona ol p {
-    color: #ffffff;
+    color: var(--white);
 }

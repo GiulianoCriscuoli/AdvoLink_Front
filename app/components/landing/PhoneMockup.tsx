@@ -13,11 +13,11 @@ export default function PhoneMockup() {
   return (
     <div
       aria-hidden
-      className="relative w-60 md:w-62.5 aspect-9/19 rounded-[2.5rem] border-8 border-[#07010f] bg-[#07010f] shadow-2xl shadow-indigo-900/30"
+      className="relative w-60 md:w-62.5 aspect-9/19 rounded-[2.5rem] border-8 border-(--brand-ink) bg-(--brand-ink) shadow-2xl shadow-indigo-900/30"
     >
-      <div className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-[#07010f]" />
+      <div className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-(--brand-ink)" />
 
-      <div className="flex h-full flex-col items-center overflow-hidden rounded-[2rem] bg-linear-to-b from-[#3e47aa] to-[#1e2470] px-4 pt-10 text-white">
+      <div className="flex h-full flex-col items-center overflow-hidden rounded-[2rem] bg-linear-to-b from-(--brand-indigo) to-(--brand-indigo-dark) px-4 pt-10 text-white">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
           <UserRound className="h-7 w-7 text-white/60" strokeWidth={1.5} />
         </div>
@@ -32,9 +32,9 @@ export default function PhoneMockup() {
           {links.map(({ icon: Icon, label }) => (
             <li
               key={label}
-              className="flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2.5 text-[12px] font-semibold text-[#3e47aa] shadow-sm"
+              className="flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2.5 text-[12px] font-semibold text-(--brand-indigo) shadow-sm"
             >
-              <Icon className="h-4 w-4 shrink-0 text-[#0e7490]" />
+              <Icon className="h-4 w-4 shrink-0 text-(--brand-teal)" />
               {label}
             </li>
           ))}

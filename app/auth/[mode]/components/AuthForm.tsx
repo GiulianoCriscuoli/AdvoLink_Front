@@ -45,7 +45,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                 id="username"
                 name="username"
                 aria-describedby="username-hint"
-                className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border-2 border-transparent [background:linear-gradient(#1f2937,#1f2937)_padding-box,linear-gradient(to_right,#22d3ee,#06b6d4,#0891b2)_border-box] text-white placeholder-white focus:outline-none transition-colors"
+                className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border-2 border-transparent [background:linear-gradient(var(--auth-input-bg),var(--auth-input-bg))_padding-box,linear-gradient(to_right,var(--brand-cyan),var(--brand-cyan-500),var(--brand-cyan-600))_border-box] text-white placeholder-white focus:outline-none transition-colors"
               />
               <span id="username-hint" className="mt-1 block text-xs text-gray-400">
                 Seu endereço será advolink.com.br/seunome

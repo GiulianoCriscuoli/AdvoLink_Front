@@ -21,7 +21,7 @@ const StyledWrapper = styled.div`
     align-items: center;
     width: 100%;
     height: 100%;
-    background: #262626;
+    background: var(--loader-bg);
   }
 
   .loader-circle-9 {
@@ -32,13 +32,13 @@ const StyledWrapper = styled.div`
     width: 90px;
     height: 90px;
     background: transparent;
-    border: 3px solid #3c3c3c;
+    border: 3px solid var(--loader-track);
     border-radius: 50%;
     text-align: center;
     line-height: 90px;
     font-family: sans-serif;
     font-size: 12px;
-    color: #00eaff;
+    color: var(--loader-accent);
     text-transform: uppercase;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
   }
@@ -51,8 +51,8 @@ const StyledWrapper = styled.div`
     width: 100%;
     height: 100%;
     border: 3px solid transparent;
-    border-top: 3px solid #00eaff;
-    border-right: 3px solid #00eaff;
+    border-top: 3px solid var(--loader-accent);
+    border-right: 3px solid var(--loader-accent);
     border-radius: 50%;
     animation: animateC 2s linear infinite;
   }
@@ -75,10 +75,10 @@ const StyledWrapper = styled.div`
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #00eaff;
+    background: var(--loader-accent);
     top: -6px;
     right: -8px;
-    box-shadow: 0 0 20px #00eaff;
+    box-shadow: 0 0 20px var(--loader-accent);
   }
 
   @keyframes animateC {
