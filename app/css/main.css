@@ -267,3 +267,8 @@ html.dark footer {
 section#como-funciona {
     background-color: var(--section-alt);
 }
+
+/* No escuro, os parágrafos dos passos ficam brancos (só neste bloco) */
+html.dark section#como-funciona ol p {
+    color: #ffffff;
+}
