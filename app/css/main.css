@@ -363,8 +363,9 @@ html.dark .legal-content a {
         padding: 0 1rem;
     }
 
-    /* o fundo do "Como funciona" compensa o padding do main e vai de ponta a ponta */
-    section#como-funciona {
+    /* o fundo do "Como funciona" e da chamada final compensa o padding do main e vai de ponta a ponta */
+    section#como-funciona,
+    .call-to-action {
         margin-inline: -1rem;
         padding-inline: 1rem;
     }
@@ -407,8 +408,9 @@ html.dark footer {
     border-top: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
 }
 
-/* Bloco "Como funciona": fundo vem da variável --section-alt (branco no claro) */
-section#como-funciona {
+/* Blocos "Como funciona" e chamada final: fundo vem da variável --section-alt (branco no claro) */
+section#como-funciona,
+.call-to-action {
     background-color: var(--section-alt);
 }
 

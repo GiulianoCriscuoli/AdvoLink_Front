@@ -6,6 +6,7 @@ import HowItWorks from "./components/landing/HowItWorks";
 import Rules from "@/components/landing/Rules";
 import Pricing from "@/components/landing/Pricing";
 import Contact from "@/components/landing/Contact";
+import CallToAction from "@/components/landing/CallToAction";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <Rules />
         <Pricing />
         <Contact />
+        <CallToAction />
         {/* <Features /> */}
       </main>
       <Footer />
