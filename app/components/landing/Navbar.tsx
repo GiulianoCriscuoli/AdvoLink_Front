@@ -4,12 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-
-const menuLinks = [
-  { href: "#como-funciona", label: "Como Funciona" },
-  { href: "#planos", label: "Planos" },
-  { href: "#contato", label: "Contato" },
-];
+import { menuLinks } from "@/lib/siteLinks";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
