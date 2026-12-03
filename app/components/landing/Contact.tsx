@@ -79,7 +79,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-(color:--brand-indigo-deepest)/30 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-(--whatsapp-button) px-6 py-3 font-semibold text-white shadow-lg shadow-(color:--brand-indigo-deepest)/30 transition hover:-translate-y-0.5 hover:bg-(--whatsapp-button-hover)"
             >
               <WhatsAppIcon className="size-5" />
               Enviar pelo WhatsApp

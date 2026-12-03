@@ -73,6 +73,8 @@
   --brand-gold: #c8a75d;          /* secundária do tema escuro */
   --brand-gold-soft: #e3c98a;
   --whatsapp-green: #34d399;      /* contorno do balão do WhatsApp */
+  --whatsapp-button: #10b981;     /* botão "Enviar pelo WhatsApp": verde do WhatsApp */
+  --whatsapp-button-hover: #059669;
   --dark-plan-free: #1e293b;      /* plano Grátis no escuro */
   --dark-plan-free-border: #334155;
   --dark-plan-pro: #172554;       /* plano Pro no escuro */

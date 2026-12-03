@@ -85,7 +85,7 @@ export default function Hero() {
                         </div>
 
                         {/* sem destino por enquanto: só o visual e o hover */}
-                        <div className="hero-chip hero-chip-hover absolute -left-6 top-10 cursor-pointer sm:-left-10">
+                        <div className="hero-chip hero-chip-hover absolute -left-6 top-10 sm:-left-10">
                             <span className="flex size-9 items-center justify-center rounded-full bg-emerald-500 text-white">
                                 <WhatsAppIcon className="size-5" />
                             </span>
