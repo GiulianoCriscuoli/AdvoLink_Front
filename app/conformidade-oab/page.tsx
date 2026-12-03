@@ -5,6 +5,7 @@ import LegalPage from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Conformidade com a OAB — ADvoLink",
+  alternates: { canonical: "/conformidade-oab" },
   description:
     "Como o AdvoLink foi pensado para a publicidade na advocacia, de acordo com o Provimento 205/2021 e o Código de Ética e Disciplina da OAB.",
 };

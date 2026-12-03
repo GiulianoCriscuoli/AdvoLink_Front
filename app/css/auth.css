@@ -8,7 +8,7 @@
     justify-content: center;
 }
 
-.login-form-area h2 {
+.login-form-area h1 {
     font-weight: 700;
     font-size: 1.5rem;
     color: var(--white);
@@ -68,7 +68,7 @@
         border-radius: 1rem;
     }
 
-    .login-form-area h2 {
+    .login-form-area h1 {
         font-size: 1.3rem;
         text-align: center;
     }
@@ -96,7 +96,7 @@
         padding: 0 14px;
     }
 
-    .login-form-area h2 {
+    .login-form-area h1 {
         font-size: 1.15rem;
     }
 
@@ -118,4 +118,15 @@
     .layer-area {
         min-height: 0;
     }
+}
+/* foco visível para quem navega pelo teclado (os campos usam focus:outline-none no Tailwind) */
+.login-form-area input:focus-visible,
+.login-form-area button:focus-visible,
+.login-form-area a:focus-visible {
+    outline: 2px solid var(--brand-cyan);
+    outline-offset: 2px;
+}
+
+.login-form-area input[aria-invalid="true"] {
+    box-shadow: 0 0 0 1px var(--auth-error);
 }

@@ -44,7 +44,7 @@ export default function AuthCarousel() {
       className="hidden lg:block w-full h-full **:data-[slot=carousel-content]:h-full">
 
     <CarouselContent className="h-full">
-        {items.map((item, i) => (
+        {items.map((item) => (
             <CarouselItem key={item.title} className="h-full">
 
                 <div className="relative h-full min-h-162.5 overflow-hidden">
@@ -55,7 +55,8 @@ export default function AuthCarousel() {
                         fill
                         className="object-cover"
                         sizes="(min-width: 1152px) 690px, 60vw"
-                        loading={i === 0 ? "eager" : "lazy"}
+                        // lazy: no celular o carrossel fica oculto e assim nenhuma foto é baixada
+                        loading="lazy"
                     />
 
                     <div className="absolute inset-0 bg-black/40" />

@@ -18,21 +18,25 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
   const isRegister = mode === "registrar";
   const [showPassword, setShowPassword] = useState(false);
 
+  // liga o campo à dica e à mensagem de erro, para o leitor de tela anunciar as duas
+  const describedBy = (field: string, hint?: string) =>
+    [hint, fieldErrors[field] ? `${field}-error` : undefined].filter(Boolean).join(" ") || undefined;
+
   return (
     <div className="login-form-area w-full h-full bg-gray-900 px-8 py-8 sm:px-8 lg:px-10">
 
       {isRegister ? (
         <>
-          <h2 className="mt-4">
+          <h1 className="mt-4">
             <span className="brand-gradient-text">Crie sua página grátis</span>
-          </h2>
+          </h1>
           <p className="auth-subtitle">Comece no plano Gratuito e mude quando quiser.</p>
         </>
       ) : (
         <>
-          <h2 className="mt-4">
+          <h1 className="mt-4">
             <span className="brand-gradient-text">Entrar no AdvoLink</span>
-          </h2>
+          </h1>
           <p className="auth-subtitle">Que bom ter você de volta.</p>
         </>
       )}
@@ -52,7 +56,12 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                 type="text"
                 id="username"
                 name="username"
-                aria-describedby="username-hint"
+                required
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
+                aria-invalid={Boolean(fieldErrors.username)}
+                aria-describedby={describedBy("username", "username-hint")}
                 className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border-2 border-transparent [background:linear-gradient(var(--auth-input-bg),var(--auth-input-bg))_padding-box,linear-gradient(to_right,var(--brand-cyan),var(--brand-cyan-500),var(--brand-cyan-600))_border-box] text-white placeholder-white focus:outline-none transition-colors"
               />
               <span id="username-hint" className="auth-hint mt-1 block">
@@ -61,7 +70,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
               </span>
 
               {fieldErrors.username && (
-              <span className="mt-1 text-sm text-(--auth-error)">
+              <span id="username-error" className="mt-1 block text-sm text-(--auth-error)">
                   {fieldErrors.username}
               </span>
             )}
@@ -74,10 +83,15 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
               type="email"
               id="email"
               name="email"
+              required
+              autoComplete="email"
+              inputMode="email"
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={describedBy("email")}
               className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border/10 text-white placeholder-white focus:outline-none transition-colors"
             />
             {fieldErrors.email && (
-              <span className="mt-1 text-sm text-(--auth-error)">
+              <span id="email-error" className="mt-1 block text-sm text-(--auth-error)">
                   {fieldErrors.email}
               </span>
             )}
@@ -99,7 +113,11 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                   type={showPassword ? "text" : "password"}
                   id="password"
                   name="password"
-                  aria-describedby={isRegister ? "password-hint" : undefined}
+                  required
+                  minLength={isRegister ? 8 : undefined}
+                  autoComplete={isRegister ? "new-password" : "current-password"}
+                  aria-invalid={Boolean(fieldErrors.password)}
+                  aria-describedby={describedBy("password", isRegister ? "password-hint" : undefined)}
                   placeholder="••••••••"
                   className="w-full px-4 py-2.5 pr-11 rounded-lg bg-gray-800 border/10 text-white placeholder-gray-600 focus:outline-none transition-colors"
               />
@@ -129,7 +147,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
             )}
 
             {fieldErrors.password && (
-                <span className="mt-1 block text-sm text-(--auth-error)">
+                <span id="password-error" className="mt-1 block text-sm text-(--auth-error)">
                     {fieldErrors.password}
                 </span>
             )}
@@ -142,9 +160,19 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                 type="password" 
                 id="password_confirmation"
                 name="password_confirmation"
-                placeholder="••••••••"  
+                required
+                minLength={8}
+                autoComplete="new-password"
+                aria-invalid={Boolean(fieldErrors.password_confirmation)}
+                aria-describedby={describedBy("password_confirmation")}
+                placeholder="••••••••"
                 className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border/10 text-white placeholder-gray-600 focus:outline-none transition-colors"
               />
+              {fieldErrors.password_confirmation && (
+                <span id="password_confirmation-error" className="mt-1 block text-sm text-(--auth-error)">
+                  {fieldErrors.password_confirmation}
+                </span>
+              )}
             </div>
           )}
 
@@ -175,8 +203,10 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
         </form>
 
         <button
+        type="button"
+        disabled={!process.env.NEXT_PUBLIC_API_URL}
         onClick={() => window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`}
-        className="w-full flex items-center justify-center gap-3 py-2.5 mt-4 rounded-lg bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 transition-colors"
+        className="w-full flex items-center justify-center gap-3 py-2.5 mt-4 rounded-lg bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
       >
       <svg className="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -187,7 +217,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
         Continuar com Google
       </button>
 
-      <p className="text-center flex flex-col text-xs text-gray-600 mt-6 max-[480px]:mt-4">
+      <p className="text-center flex flex-col text-xs text-gray-400 mt-6 max-[480px]:mt-4">
         {isRegister ? (
           <Link href="/auth/login" className="font-semibold brand-gradient-text hover:opacity-80 transition-opacity">
             Já tem conta? Entrar

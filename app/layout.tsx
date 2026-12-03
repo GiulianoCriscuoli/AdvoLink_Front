@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from 'next/font/google'
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "@/css/main.css";
@@ -16,8 +17,23 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: "ADvoLink — Link na bio para advogados",
-  description: "Reúna WhatsApp, agendamento, site e redes sociais em uma página profissional, feita para a advocacia.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

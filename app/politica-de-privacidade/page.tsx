@@ -5,6 +5,7 @@ import LegalPage from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade — ADvoLink",
+  alternates: { canonical: "/politica-de-privacidade" },
   description:
     "Quais dados o AdvoLink coleta, para que usa, com quem compartilha e como você exerce seus direitos pela LGPD.",
 };
