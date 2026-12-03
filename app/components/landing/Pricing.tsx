@@ -135,10 +135,8 @@ export default function Pricing() {
                 href="/auth/registrar"
                 target="_blank"
                 className={cn(
-                  "mt-8 block rounded-xl px-6 py-3 text-center font-semibold transition",
-                  plan.featured
-                    ? "bg-white text-(--cta-primary) shadow-lg hover:-translate-y-0.5 hover:shadow-xl"
-                    : "border border-white/60 text-white hover:bg-white hover:text-(--cta-primary)"
+                  "mt-8 block",
+                  plan.featured ? "btn-plan-featured" : "btn-plan"
                 )}
               >
                 {plan.cta}

@@ -13,8 +13,8 @@ export default function CallToAction() {
         <p className="mt-4 text-lg leading-8 text-balance text-(--body-text)">
           Comece pelo plano Gratuito e mude de plano quando quiser.
         </p>
-        <div className="hero-cta mt-8">
-          <Link href="/auth/registrar" target="_blank">Comece grátis</Link>
+        <div className="mt-8">
+          <Link href="/auth/registrar" target="_blank" className="btn-primary">Comece grátis</Link>
         </div>
       </Reveal>
     </section>

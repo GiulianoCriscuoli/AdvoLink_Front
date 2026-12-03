@@ -72,9 +72,9 @@
   --brand-cyan-600: #0891b2;
   --brand-gold: #c8a75d;          /* secundária do tema escuro */
   --brand-gold-soft: #e3c98a;
-  --whatsapp-green: #34d399;      /* contorno do balão do WhatsApp */
-  --whatsapp-button: #10b981;     /* botão "Enviar pelo WhatsApp": verde do WhatsApp */
-  --whatsapp-button-hover: #059669;
+  --whatsapp: #00bb7f;            /* verde do WhatsApp: botão do contato e ícone do balão */
+  --whatsapp-hover: #009966;      /* hover do botão do contato */
+  --whatsapp-soft: #34d399;       /* contorno do balão do WhatsApp */
   --dark-plan-free: #1e293b;      /* plano Grátis no escuro */
   --dark-plan-free-border: #334155;
   --dark-plan-pro: #172554;       /* plano Pro no escuro */
@@ -86,20 +86,27 @@
   --loader-track: #3c3c3c;
   --loader-accent: #00eaff;
 
-  --background-primary: var(--brand-turquoise);
-  --cta-primary: var(--brand-indigo);
-  --cta-primary-hover: var(--brand-ink);
-  /* tema claro/escuro da landing (o escuro segue o sistema, ver @media abaixo) */
+  /* ---------- Efeitos (sombras e durações) ---------- */
+  --shadow-float: 0 12px 30px -8px color-mix(in srgb, var(--brand-indigo-dark) 35%, transparent); /* balões do hero */
+  --shadow-card: 0 10px 30px -12px color-mix(in srgb, var(--brand-indigo-dark) 18%, transparent); /* cards da OAB */
+  --duration-fast: 0.2s;   /* cor e contorno */
+  --duration-base: 0.3s;   /* opacidade e zoom suave */
+  --duration-slow: 0.4s;   /* zoom dos planos */
+
+  /* ---------- Tema (claro aqui, escuro em html.dark) ---------- */
+  --cta-accent: var(--brand-turquoise);    /* botão "Comece grátis", plano Gratuito, ícones ✓ e links das páginas legais */
+  --brand-primary: var(--brand-indigo);    /* cor principal da marca: títulos, "Entrar", contato, plano Essencial */
+  --brand-primary-hover: var(--brand-ink); /* fim do degradê do plano Pro */
+  --on-cta: #EEE;                          /* texto sobre os botões "Comece grátis" e "Entrar" */
   --page-bg: #f0f8ff;
   --surface: var(--white);
-  --heading: var(--cta-primary);
-  --title-text: var(--cta-primary);
+  --heading: var(--brand-primary);         /* títulos de seção e menu (ciano no escuro) */
+  --title-text: var(--brand-primary);      /* texto forte: título do hero e destaques das páginas legais (quase branco no escuro) */
   --body-text: #334155;
   --line: var(--brand-indigo-200);
   --brand-deep: var(--brand-indigo-dark);
   --shape-outline: var(--brand-cyan);
   --section-alt: var(--white);   /* fundo do bloco "Como funciona" */
-  --text: #EEE;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -134,7 +141,7 @@
 
 /* tema escuro: só ativa quando o botão coloca a classe .dark no <html> */
 html.dark {
-  --cta-primary: var(--brand-teal);
+  --brand-primary: var(--brand-teal);
   --page-bg: #0a1622;
   --surface: #12212f;
   --heading: var(--brand-cyan);

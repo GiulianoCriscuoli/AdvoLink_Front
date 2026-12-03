@@ -1,3 +1,5 @@
+@reference "../globals.css";
+
 .menu-options a {
     color: var(--heading);
     text-decoration: none;
@@ -15,14 +17,8 @@ html.dark .logo {
     color: var(--white);
 }
 
-#menu-mobile .hero-cta a,
-#menu-mobile .login-button {
-    display: block;
-    text-align: center;
-}
-
 html {
-    scrollbar-color: var(--cta-primary) var(--page-bg);
+    scrollbar-color: var(--brand-primary) var(--page-bg);
 }
 
 ::-webkit-scrollbar {
@@ -35,7 +31,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: var(--cta-primary);
+    background-color: var(--brand-primary);
     border-radius: 9999px;
     border: 2px solid var(--page-bg);
 }
@@ -44,34 +40,72 @@ html {
     background-color: var(--brand-indigo-hover);
 }
 
-.hero-cta a {
+/* ---------- Botões ----------
+   .btn-primary   → ação principal ("Comece grátis"), cor --cta-accent
+   .btn-secondary → ação secundária ("Entrar"), cor --brand-primary
+   .btn-plan / .btn-plan-featured → botões dentro dos cards de plano (fundo colorido)
+   .btn-whatsapp  → envio pelo WhatsApp (verde da marca WhatsApp)
+   Margens e largura ficam no componente; aqui só a aparência. */
+.btn-primary {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    background-color: var(--background-primary);
-    color: var(--text);
+    background-color: var(--cta-accent);
+    color: var(--on-cta);
     border-radius: 0.375rem;
     text-decoration: none;
     font-weight: 600;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--duration-base) ease;
     font-size: 1.2rem;
 }
 
-.login-button {
+.btn-secondary {
     display: block;
     text-align: center;
-    background-color: var(--cta-primary);
-    color: var(--text);
+    background-color: var(--brand-primary);
+    color: var(--on-cta);
     padding: 0.75rem 1.5rem;
     border-radius: 0.375rem;
     text-decoration: none;
     font-weight: 600;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--duration-base) ease;
     font-size: 1.2rem;
 }
 
-.hero-cta a:hover,
-.login-button:hover {
+.btn-primary:hover,
+.btn-secondary:hover {
     opacity: 0.9;
+}
+
+#menu-mobile .btn-primary,
+#menu-mobile .btn-secondary {
+    display: block;
+    text-align: center;
+}
+
+@layer components {
+    .btn-plan {
+        @apply rounded-xl px-6 py-3 text-center font-semibold transition;
+        @apply border border-white/60 text-white hover:bg-white hover:text-(--brand-primary);
+    }
+
+    .btn-plan-featured {
+        @apply rounded-xl px-6 py-3 text-center font-semibold transition;
+        @apply bg-white text-(--brand-primary) shadow-lg hover:-translate-y-0.5 hover:shadow-xl;
+    }
+
+    .btn-whatsapp {
+        @apply rounded-xl bg-(--whatsapp) px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-(--whatsapp-hover);
+        @apply shadow-lg shadow-(color:--brand-indigo-deepest)/30;
+    }
+
+    /* degradê ciano da marca: "Link" do logo, destaque do título do hero, números dos passos, login */
+    .brand-gradient-text {
+        @apply bg-linear-to-r from-cyan-400 via-cyan-500 to-cyan-600 bg-clip-text text-transparent;
+    }
+
+    .brand-gradient-bg {
+        @apply bg-linear-to-r from-cyan-400 via-cyan-500 to-cyan-600;
+    }
 }
 
 @layer components {
@@ -126,7 +160,7 @@ html {
 }
 
 .hero-shape-solid {
-    background: linear-gradient(135deg, var(--cta-primary), var(--brand-deep));
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-deep));
 }
 
 .hero-shape-outline {
@@ -141,7 +175,7 @@ html {
     padding: 0.625rem 1rem 0.625rem 0.625rem;
     border-radius: 1rem;
     background: var(--white);
-    box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--brand-indigo-dark) 35%, transparent);
+    box-shadow: var(--shadow-float);
     animation: hero-float 5s ease-in-out infinite;
 }
 
@@ -151,12 +185,12 @@ html {
 
 /* Balão do WhatsApp: contorno verde ao passar o mouse (por enquanto sem link) */
 .hero-chip-hover {
-    transition: box-shadow 0.2s ease;
+    transition: box-shadow var(--duration-fast) ease;
 }
 
 .hero-chip-hover:hover {
     outline: none;
-    box-shadow: 0 0 0 2px var(--whatsapp-green), 0 12px 30px -8px color-mix(in srgb, var(--brand-indigo-dark) 35%, transparent);
+    box-shadow: 0 0 0 2px var(--whatsapp-soft), var(--shadow-float);
 }
 
 @keyframes hero-float {
@@ -183,7 +217,7 @@ section#como-funciona h3 {
     border-radius: 1rem;
     background-color: var(--surface);
     border: 1px solid var(--line);
-    box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--brand-indigo-dark) 18%, transparent);
+    box-shadow: var(--shadow-card);
 }
 
 html.dark .oab-rule {
@@ -192,7 +226,7 @@ html.dark .oab-rule {
 }
 
 .oab-rule {
-    transition: transform 300ms ease;
+    transition: transform var(--duration-base) ease;
 }
 
 /* mesmo cuidado dos planos: sem zoom enquanto a página rola */
@@ -221,22 +255,22 @@ html.dark .oab-rule {
 
 /* ---------- Planos ---------- */
 .plan-cards .plan-free {
-    background-color: var(--background-primary);
+    background-color: var(--cta-accent);
 }
 
 .plan-cards .plan-essential {
-    background-color: var(--cta-primary);
+    background-color: var(--brand-primary);
     background-image:
         radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--brand-cyan) 33.33%, transparent), transparent 55%),
-        linear-gradient(160deg, var(--plan-essential-from, var(--brand-indigo-soft)), var(--cta-primary) 60%);
+        linear-gradient(160deg, var(--plan-essential-from, var(--brand-indigo-soft)), var(--brand-primary) 60%);
 }
 
 .plan-cards .plan-pro {
-    background-image: linear-gradient(135deg, var(--brand-teal), var(--cta-primary-hover));
+    background-image: linear-gradient(135deg, var(--brand-teal), var(--brand-primary-hover));
 }
 
 .plan-cards .plan-card {
-    transition: transform 400ms, filter 400ms;
+    transition: transform var(--duration-slow), filter var(--duration-slow);
 }
 
 /* Só aplica o hover quando a página não está rolando (o Lenis põe .lenis-scrolling no <html>),
@@ -259,7 +293,7 @@ footer {
 }
 
 html.dark footer {
-    background-color: var(--cta-primary);
+    background-color: var(--brand-primary);
 }
 
 .footer-logo {
@@ -285,7 +319,7 @@ html.dark .footer-heading {
 .footer-link {
     color: color-mix(in srgb, var(--white) 90%, transparent);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--duration-fast) ease;
 }
 
 .footer-link:hover,
@@ -341,7 +375,7 @@ html.dark .footer-heading {
 }
 
 .legal-content li::marker {
-    color: var(--background-primary);
+    color: var(--cta-accent);
 }
 
 .legal-content strong {
@@ -349,7 +383,7 @@ html.dark .footer-heading {
 }
 
 .legal-content a {
-    color: var(--background-primary);
+    color: var(--cta-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
 }

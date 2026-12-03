@@ -58,15 +58,15 @@ export default function Hero() {
                                     exit={{ y: -40, opacity: 0 }}
                                 >
                                     {titles[index].text}{" "}
-                                    <span className="bg-linear-to-r from-cyan-400 via-cyan-500 to-cyan-600 bg-clip-text text-transparent">
+                                    <span className="brand-gradient-text">
                                         {titles[index].highlight}
                                     </span>
                                 </motion.h1>
                             </AnimatePresence>
                         </div>
                         <p>Reúna WhatsApp, agendamento, site e redes sociais em uma página profissional, feita para a advocacia.</p>
-                        <div className="hero-cta">
-                            <Link href="/auth/registrar" target="_blank">Comece grátis</Link>
+                        <div>
+                            <Link href="/auth/registrar" target="_blank" className="btn-primary">Comece grátis</Link>
                         </div>
                     </div>
                     <div className="hero-visual relative size-60 min-[340px]:size-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-105 lg:h-105 shrink-0">
@@ -86,7 +86,7 @@ export default function Hero() {
 
                         {/* sem destino por enquanto: só o visual e o hover */}
                         <div className="hero-chip hero-chip-hover absolute -left-6 top-10 sm:-left-10">
-                            <span className="flex size-9 items-center justify-center rounded-full bg-emerald-500 text-white">
+                            <span className="flex size-9 items-center justify-center rounded-full bg-(--whatsapp) text-white">
                                 <WhatsAppIcon className="size-5" />
                             </span>
                             <span>
@@ -94,7 +94,7 @@ export default function Hero() {
                             </span>
                         </div>
                         <div aria-hidden className="hero-chip hero-chip-delay absolute -right-4 bottom-8 sm:-right-6">
-                            <span className="flex size-9 items-center justify-center rounded-full bg-(--cta-primary) text-white">
+                            <span className="flex size-9 items-center justify-center rounded-full bg-(--brand-primary) text-white">
                                 <CalendarDays className="size-5" />
                             </span>
                             <span>

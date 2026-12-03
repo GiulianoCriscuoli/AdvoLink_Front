@@ -52,7 +52,7 @@ export default function HowItWorks() {
                     />
                   )}
 
-                  <span className="w-16 shrink-0 text-center text-5xl leading-none sm:w-24 sm:text-7xl bg-linear-to-r from-cyan-400 via-cyan-500 to-cyan-600 bg-clip-text text-transparent">
+                  <span className="w-16 shrink-0 text-center text-5xl leading-none sm:w-24 sm:text-7xl brand-gradient-text">
                     {step.number}
                   </span>
 

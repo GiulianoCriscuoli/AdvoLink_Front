@@ -40,7 +40,7 @@ export default function Rules() {
           <ul className="mt-12 grid gap-6 sm:grid-cols-2">
             {rules.map((rule) => (
               <li key={rule.title} className="oab-rule flex gap-4">
-                <Check aria-hidden className="mt-1 size-6 shrink-0 text-(--background-primary)" />
+                <Check aria-hidden className="mt-1 size-6 shrink-0 text-(--cta-accent)" />
                 <div>
                   <h3 className="oab-rule-title">{rule.title}</h3>
                   <p className="mt-1 leading-7 text-(--body-text)">{rule.description}</p>

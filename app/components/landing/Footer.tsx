@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import Logo from "@/components/ui/Logo";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { whatsappLink } from "@/lib/whatsapp";
 import { accountLinks, institutionalLinks, menuLinks, type SiteLink } from "@/lib/siteLinks";
@@ -15,13 +16,7 @@ export default function Footer() {
     <footer className="site-footer text-white">
       <div className="container mx-auto grid gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div className="max-w-xs">
-          <Link href="/" aria-label="AdvoLink, página inicial" className="footer-logo flex font-bold">
-            ADvo
-            <span className="relative bg-linear-to-r from-cyan-400 via-cyan-500 to-cyan-600 bg-clip-text text-transparent">
-              Link
-              <span className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-cyan-400 via-cyan-500 to-cyan-600 opacity-80" />
-            </span>
-          </Link>
+          <Logo className="footer-logo" />
           <p className="mt-3 leading-7 text-white/80">
             A página profissional do advogado: contato, rede social, agendamento e conteúdo em um só link.
           </p>
