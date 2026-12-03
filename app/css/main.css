@@ -253,7 +253,12 @@ html.dark .oab-rule {
 }
 
 /* ---------- Rodapé ---------- */
+/* Claro: azul profundo próprio do rodapé · Escuro: segue o verde-azulado da marca */
 footer {
+    background-color: var(--brand-indigo-dark);
+}
+
+html.dark footer {
     background-color: var(--cta-primary);
 }
 
@@ -412,6 +417,38 @@ html.dark footer {
 section#como-funciona,
 .call-to-action {
     background-color: var(--section-alt);
+}
+
+/* "Como funciona" entre duas ondas suaves: em vez de um corte reto, o fundo do bloco
+   avança em curva sobre o hero (em cima) e sobre o bloco da OAB (embaixo).
+   A onda é uma máscara SVG pintada com --section-alt, então troca de cor junto com o tema. */
+section#como-funciona {
+    --wave-h: clamp(28px, 4.5vw, 64px);
+    position: relative;
+}
+
+section#como-funciona::before,
+section#como-funciona::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--wave-h);
+    background-color: var(--section-alt);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 48C240 8 480 8 720 32s480 40 720-8V80H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 48C240 8 480 8 720 32s480 40 720-8V80H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* +1px de sobreposição evita uma linha fina entre a onda e o bloco */
+section#como-funciona::before {
+    top: calc(1px - var(--wave-h));
+}
+
+/* embaixo a mesma onda, espelhada, para as duas bordas não ficarem iguais */
+section#como-funciona::after {
+    bottom: calc(1px - var(--wave-h));
+    transform: scale(-1, -1);
 }
 
 /* No escuro, os parágrafos dos passos ficam brancos (só neste bloco) */

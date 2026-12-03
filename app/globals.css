@@ -60,6 +60,9 @@
   --brand-indigo-hover: #2f3785;  /* hover da barra de rolagem no claro */
   --brand-indigo-soft: #5560d1;   /* início do degradê do plano Essencial */
   --brand-indigo-dark: #1e2470;   /* azul profundo (sombras, degradês) */
+  --brand-indigo-deepest: #141844; /* sombra mais escura (botão do contato) */
+  --brand-indigo-200: #c8caea;    /* lavanda acinzentada: linhas e textos suaves */
+  --brand-indigo-100: #e2e4f8;    /* lavanda bem clara: texto sobre o azul */
   --brand-ink: #07010f;           /* quase preto (moldura do celular, plano Pro) */
   --brand-teal: #0e7490;          /* verde-azulado */
   --brand-turquoise: #1699ad;     /* botão "Comece grátis" */
@@ -90,7 +93,7 @@
   --heading: var(--cta-primary);
   --title-text: var(--cta-primary);
   --body-text: #334155;
-  --line: #c7d2fe;
+  --line: var(--brand-indigo-200);
   --brand-deep: var(--brand-indigo-dark);
   --shape-outline: var(--brand-cyan);
   --section-alt: var(--white);   /* fundo do bloco "Como funciona" */

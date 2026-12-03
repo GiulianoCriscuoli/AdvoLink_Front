@@ -92,7 +92,7 @@ export default function Pricing() {
                 "plan-card relative flex flex-1 flex-col rounded-3xl p-6 text-white min-[340px]:p-8",
                 plan.color,
                 plan.featured
-                  ? "shadow-2xl shadow-indigo-900/40 ring-4 ring-cyan-300/70 dark:ring-(--brand-gold)/70 lg:-my-6 lg:py-14"
+                  ? "shadow-2xl shadow-(color:--brand-indigo-dark)/40 ring-4 ring-cyan-300/70 dark:ring-(--brand-gold)/70 lg:-my-6 lg:py-14"
                   : "shadow-lg"
               )}
             >

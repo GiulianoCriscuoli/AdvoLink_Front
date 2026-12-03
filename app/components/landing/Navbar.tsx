@@ -57,7 +57,7 @@ export function Navbar() {
         {open && (
           <div
             id="menu-mobile"
-            className="absolute inset-x-4 top-full rounded-2xl bg-(--surface) p-6 shadow-xl shadow-indigo-900/15 lg:hidden"
+            className="absolute inset-x-4 top-full rounded-2xl bg-(--surface) p-6 shadow-xl shadow-(color:--brand-indigo-dark)/15 lg:hidden"
           >
             <ul className="menu-options flex flex-col gap-4">
               {menuLinks.map((link) => (

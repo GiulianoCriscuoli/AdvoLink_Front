@@ -13,7 +13,7 @@ export default function PhoneMockup() {
   return (
     <div
       aria-hidden
-      className="relative w-60 md:w-62.5 aspect-9/19 rounded-[2.5rem] border-8 border-(--brand-ink) bg-(--brand-ink) shadow-2xl shadow-indigo-900/30"
+      className="relative w-60 md:w-62.5 aspect-9/19 rounded-[2.5rem] border-8 border-(--brand-ink) bg-(--brand-ink) shadow-2xl shadow-(color:--brand-indigo-dark)/30"
     >
       <div className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-(--brand-ink)" />
 
@@ -26,7 +26,7 @@ export default function PhoneMockup() {
           Dra. Ana Ribeiro
           <BadgeCheck className="h-4 w-4 text-cyan-300" />
         </p>
-        <p className="text-center text-[11px] text-indigo-100">OAB/SP 000.000 · Direito de Família</p>
+        <p className="text-center text-[11px] text-(--brand-indigo-100)">OAB/SP 000.000 · Direito de Família</p>
 
         <ul className="mt-4 w-full space-y-2 sm:mt-5 sm:space-y-2.5">
           {links.map(({ icon: Icon, label }) => (
@@ -41,7 +41,7 @@ export default function PhoneMockup() {
         </ul>
 
         <div className="mt-4 w-full text-center sm:mt-5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-200">Áreas de atuação</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-(--brand-indigo-200)">Áreas de atuação</p>
           <div className="mt-2 flex flex-wrap justify-center gap-1.5">
             {areas.map((area) => (
               <span key={area} className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] text-white/90 ring-1 ring-white/15">
@@ -51,7 +51,7 @@ export default function PhoneMockup() {
           </div>
         </div>
 
-        <p className="mt-auto mb-4 text-[10px] text-indigo-200">advolink.com.br/anaribeiro</p>
+        <p className="mt-auto mb-4 text-[10px] text-(--brand-indigo-200)">advolink.com.br/anaribeiro</p>
       </div>
     </div>
   );

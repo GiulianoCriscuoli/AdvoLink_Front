@@ -47,7 +47,7 @@ export default function Contact() {
         <Reveal delay={0.15} className="mt-12 w-full max-w-xl">
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl bg-(--cta-primary) p-6 shadow-2xl shadow-indigo-900/30 min-[340px]:p-8"
+            className="rounded-3xl bg-(--cta-primary) p-6 shadow-2xl shadow-(color:--brand-indigo-dark)/30 min-[340px]:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-white">
@@ -79,7 +79,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-(color:--brand-indigo-deepest)/30 transition hover:-translate-y-0.5 hover:bg-emerald-600"
             >
               <WhatsAppIcon className="size-5" />
               Enviar pelo WhatsApp
