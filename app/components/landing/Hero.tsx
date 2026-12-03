@@ -91,7 +91,7 @@ export default function Hero() {
                                 fill
                                 className="object-cover"
                                 sizes="(max-width: 640px) 288px, (max-width: 768px) 320px, (max-width: 1024px) 384px, 420px"
-                                quality={90}
+                                quality={75}
                                 preload/>
                         </div>
 
@@ -104,7 +104,7 @@ export default function Hero() {
                                 <strong className="block text-sm text-slate-900">Fale no WhatsApp</strong>
                             </span>
                         </div>
-                        <div aria-hidden className="hero-chip hero-chip-delay absolute -right-4 bottom-8 sm:-right-6">
+                        <div aria-hidden className="hero-chip hero-chip-hover hero-chip-calendar hero-chip-delay absolute -right-4 bottom-8 sm:-right-6">
                             <span className="flex size-9 items-center justify-center rounded-full bg-(--brand-primary) text-white">
                                 <CalendarDays className="size-5" />
                             </span>

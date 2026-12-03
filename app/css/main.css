@@ -183,14 +183,20 @@ html {
     animation-delay: -2.5s;
 }
 
-/* Balão do WhatsApp: contorno verde ao passar o mouse (por enquanto sem link) */
+/* Balões do hero: contorno na cor do ícone ao passar o mouse (por enquanto sem link) */
 .hero-chip-hover {
     transition: box-shadow var(--duration-fast) ease;
 }
 
 .hero-chip-hover:hover {
     outline: none;
-    box-shadow: 0 0 0 2px var(--whatsapp-soft), var(--shadow-float);
+    /* contorno na cor do ícone de cada balão (padrão: verde do WhatsApp) */
+    box-shadow: 0 0 0 2px var(--chip-ring, var(--whatsapp-soft)), var(--shadow-float);
+}
+
+/* balão "Consulta agendada": contorno índigo da marca */
+.hero-chip-calendar {
+    --chip-ring: var(--brand-indigo);
 }
 
 @keyframes hero-float {

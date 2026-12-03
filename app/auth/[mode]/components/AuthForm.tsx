@@ -61,14 +61,10 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                 autoCapitalize="none"
                 spellCheck={false}
                 aria-invalid={Boolean(fieldErrors.username)}
-                aria-describedby={describedBy("username", "username-hint")}
-                className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border-2 border-transparent [background:linear-gradient(var(--auth-input-bg),var(--auth-input-bg))_padding-box,linear-gradient(to_right,var(--brand-cyan),var(--brand-cyan-500),var(--brand-cyan-600))_border-box] text-white placeholder-white focus:outline-none transition-colors"
+                aria-describedby={describedBy("username")}
+                placeholder="advolink.com.br/seunome"
+                className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border-2 border-transparent [background:linear-gradient(var(--auth-input-bg),var(--auth-input-bg))_padding-box,linear-gradient(to_right,var(--brand-cyan),var(--brand-cyan-500),var(--brand-cyan-600))_border-box] text-white placeholder-gray-400 focus:outline-none transition-colors"
               />
-              <span id="username-hint" className="auth-hint mt-1 block">
-                <span className="max-[480px]:hidden">Seu link: advolink.com.br/seunome · use letras, números e hífen</span>
-                <span className="min-[480px]:hidden">advolink.com.br/seunome · letras, números e hífen</span>
-              </span>
-
               {fieldErrors.username && (
               <span id="username-error" className="mt-1 block text-sm text-(--auth-error)">
                   {fieldErrors.username}
@@ -125,7 +121,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
               <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                  className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 hover:text-white transition-colors"
                   aria-label={
                       showPassword
                           ? "Ocultar senha"
