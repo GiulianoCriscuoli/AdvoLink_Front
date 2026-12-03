@@ -22,11 +22,19 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
     <div className="login-form-area w-full h-full bg-gray-900 px-8 py-8 sm:px-8 lg:px-10">
 
       {isRegister ? (
-        <h2 className="mt-4">
-          <span className="brand-gradient-text">Crie sua página grátis</span>
-        </h2>
+        <>
+          <h2 className="mt-4">
+            <span className="brand-gradient-text">Crie sua página grátis</span>
+          </h2>
+          <p className="auth-subtitle">Comece no plano Gratuito e mude quando quiser.</p>
+        </>
       ) : (
-        <h2 className="text-white text-sm mt-4">Que bom ter você de volta</h2>
+        <>
+          <h2 className="mt-4">
+            <span className="brand-gradient-text">Entrar no AdvoLink</span>
+          </h2>
+          <p className="auth-subtitle">Que bom ter você de volta.</p>
+        </>
       )}
 
         <form className="flex flex-col" id="login-form" onSubmit={onSubmit}>
@@ -39,7 +47,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
 
           {isRegister && (
             <div>
-              <label htmlFor="username" className="block text-sm text-white mb-1.5">Nome de usuário</label>
+              <label htmlFor="username" className="block text-sm text-white mb-1.5">Endereço da sua página</label>
               <input
                 type="text"
                 id="username"
@@ -47,12 +55,13 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                 aria-describedby="username-hint"
                 className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border-2 border-transparent [background:linear-gradient(var(--auth-input-bg),var(--auth-input-bg))_padding-box,linear-gradient(to_right,var(--brand-cyan),var(--brand-cyan-500),var(--brand-cyan-600))_border-box] text-white placeholder-white focus:outline-none transition-colors"
               />
-              <span id="username-hint" className="mt-1 block text-xs text-gray-400">
-                Seu endereço será advolink.com.br/seunome
+              <span id="username-hint" className="auth-hint mt-1 block">
+                <span className="max-[480px]:hidden">Seu link: advolink.com.br/seunome · use letras, números e hífen</span>
+                <span className="min-[480px]:hidden">advolink.com.br/seunome · letras, números e hífen</span>
               </span>
 
               {fieldErrors.username && (
-              <span className="mt-1 text-sm text-red-500">
+              <span className="mt-1 text-sm text-(--auth-error)">
                   {fieldErrors.username}
               </span>
             )}
@@ -60,7 +69,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
           )}
 
           <div className={`${isRegister ? "mt-5" : ""}`}>
-            <label htmlFor="email" className="block text-sm text-white mb-1.5">Email</label>
+            <label htmlFor="email" className="block text-sm text-white mb-1.5">E-mail</label>
             <input
               type="email"
               id="email"
@@ -68,14 +77,14 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
               className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border/10 text-white placeholder-white focus:outline-none transition-colors"
             />
             {fieldErrors.email && (
-              <span className="mt-1 text-sm text-red-500">
+              <span className="mt-1 text-sm text-(--auth-error)">
                   {fieldErrors.email}
               </span>
             )}
           </div>
 
           <div>
-            <div className="flex justify-between mb-3 mt-4">
+            <div className="flex justify-between mb-3 mt-4 max-[480px]:mb-1.5">
                 <label htmlFor="password" className="text-sm text-white">Senha</label>
 
                 {!isRegister && (
@@ -90,6 +99,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
                   type={showPassword ? "text" : "password"}
                   id="password"
                   name="password"
+                  aria-describedby={isRegister ? "password-hint" : undefined}
                   placeholder="••••••••"
                   className="w-full px-4 py-2.5 pr-11 rounded-lg bg-gray-800 border/10 text-white placeholder-gray-600 focus:outline-none transition-colors"
               />
@@ -112,8 +122,14 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
               </button>
             </div>
 
+            {isRegister && (
+              <span id="password-hint" className="auth-hint mt-1 block">
+                Mínimo de 8 caracteres
+              </span>
+            )}
+
             {fieldErrors.password && (
-                <span className="mt-1 block text-sm text-red-500">
+                <span className="mt-1 block text-sm text-(--auth-error)">
                     {fieldErrors.password}
                 </span>
             )}
@@ -121,7 +137,7 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
 
           {isRegister && (
             <div>
-              <label htmlFor="password_confirmation" className="block text-sm text-white mb-1.5 mt-4">Confirmar Senha</label>   
+              <label htmlFor="password_confirmation" className="block text-sm text-white mb-1.5 mt-4">Confirmar senha</label>   
               <input
                 type="password" 
                 id="password_confirmation"
@@ -141,12 +157,19 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
             type="submit"
             disabled={loading}
             className="w-full py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity mt-4 brand-gradient-bg text-white">
-            {isRegister ? "Criar conta" : "Entrar"}
+            {isRegister ? "Criar conta grátis" : "Entrar"}
           </button>
+
+          {isRegister && (
+            <span className="auth-legal mt-3 block text-center">
+              Ao criar sua conta, você concorda com a{" "}
+              <Link href="/politica-de-privacidade" target="_blank">Política de Privacidade</Link>.
+            </span>
+          )}
 
            {loading && (
             <div className="absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                <Loader />
+                <Loader label={isRegister ? "Criando…" : "Entrando…"} />
             </div>
           )}
         </form>
@@ -164,14 +187,14 @@ export default function AuthForm({ mode, error, success, fieldErrors, loading, o
         Continuar com Google
       </button>
 
-      <p className="text-center flex flex-col text-xs text-gray-600 mt-6">
+      <p className="text-center flex flex-col text-xs text-gray-600 mt-6 max-[480px]:mt-4">
         {isRegister ? (
           <Link href="/auth/login" className="font-semibold brand-gradient-text hover:opacity-80 transition-opacity">
-            Já tem uma conta? Entre aqui
+            Já tem conta? Entrar
           </Link>
         ) : (
           <Link href="/auth/registrar" className="font-semibold brand-gradient-text hover:opacity-80 transition-opacity">
-            Não tem conta? Cadastre-se
+            Não tem conta? Crie a sua grátis
           </Link>
         )}
       </p>

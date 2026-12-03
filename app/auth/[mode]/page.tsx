@@ -47,7 +47,12 @@ export default function AuthPage() {
                     : await register(data as RegisterPayload);
 
             if (!result.ok) {
-                setError(result.message ?? "Não foi possível continuar. Tente novamente.");
+                setError(
+                    result.message ??
+                        (mode === "login"
+                            ? "Não conseguimos entrar agora. Tente de novo em instantes."
+                            : "Não conseguimos criar sua conta agora. Tente de novo em instantes.")
+                );
 
                 const errors: FieldErrors = {};
 
@@ -64,8 +69,8 @@ export default function AuthPage() {
 
             setSuccess(
                 mode === "login"
-                    ? "Login realizado com sucesso."
-                    : "Conta criada com sucesso."
+                    ? "Pronto! Abrindo sua página…"
+                    : "Conta criada! Abrindo sua página…"
             );
 
         } catch (error) {

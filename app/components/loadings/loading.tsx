@@ -1,12 +1,13 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const Loader = () => {
+// label: texto curto dentro do círculo (cabe ~9 caracteres)
+const Loader = ({ label = "Aguarde..." }: { label?: string }) => {
   return (
     <StyledWrapper>
       <div className="center-body">
         <div className="loader-circle-9">
-          Aguarde...
+          {label}
           <span />
         </div>
       </div>

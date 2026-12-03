@@ -28,6 +28,30 @@
     font-weight: 500;
 }
 
+/* subtítulo, dicas dos campos e aviso de privacidade: cinza claro e um pouco maiores para ler bem no fundo escuro */
+.login-form-area .auth-subtitle {
+    font-size: 1rem;
+    color: var(--auth-text-soft);
+}
+
+.login-form-area .auth-hint {
+    font-size: .875rem;
+    color: var(--auth-text-soft);
+}
+
+/* aviso de privacidade abaixo do botão do cadastro */
+.login-form-area .auth-legal {
+    font-size: .875rem;
+    color: var(--auth-text-soft);
+}
+
+.login-form-area .auth-legal a {
+    font-size: inherit;
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .login-form-area img {
     width: 100%;
     max-width: 220px;
@@ -74,6 +98,17 @@
 
     .login-form-area h2 {
         font-size: 1.15rem;
+    }
+
+    /* textos de apoio um pouco menores e menos espaço, para o formulário não ficar tão alto */
+    .login-form-area .auth-subtitle {
+        font-size: .9375rem;
+        margin-bottom: 1rem;
+    }
+
+    .login-form-area .auth-hint,
+    .login-form-area .auth-legal {
+        font-size: .8125rem;
     }
 
     .login-form-area img {

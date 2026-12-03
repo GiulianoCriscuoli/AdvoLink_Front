@@ -82,6 +82,8 @@
   --auth-bg-mid: #1e2330;
   --auth-input-bg: #1f2937;
   --auth-muted: #9ca3af;
+  --auth-text-soft: #eef3f8;      /* branco gelo: subtítulos, dicas e aviso do login/cadastro */
+  --auth-error: #fca5a5;          /* vermelho claro: erros dos campos no fundo escuro */
   --loader-bg: #262626;
   --loader-track: #3c3c3c;
   --loader-accent: #00eaff;
